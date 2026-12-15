@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-yadori-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiYadori",
+  "ontologySha256": "a14e582ae2baa8b6114b61472b860ebfa56d8c96b59d632b52af2bc36fa3e970",
+  "ontologyMetadataSha256": "cf50da62a9df4a1ae75b415d7d6cf34c600b99bba88a3fcf042bcf92b654e50d",
+  "sdkTreeSha256": "8345bee26b20887dbde8e1b4e54707e81db837d07c00feab20702996a2c7d22e",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "058060850e35952e5c7eb928586a1f372f369f432e670feeefe22b81f6278905"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "ce7d5040d5a456db72a3c75aad0667594bb1fd44d9541c3fbfadca77b9eca333"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "92bd7f541a51311a983849910d4d2a752557487496afdbb57afece05fcd1b121"
+    },
+    {
+      "path": "sdk/ontology/actions/approveReservationPasskey.ts",
+      "sha256": "6acf836a9ad6f23eaea2d8479f62b650e1a41109fd36d21f735ff8d3b47a175e"
+    },
+    {
+      "path": "sdk/ontology/actions/checkDomainAvailability.ts",
+      "sha256": "13253a684c9ef6e613bf6a25868caad7ee76145c54262f967c1202edfc5d1d96"
+    },
+    {
+      "path": "sdk/ontology/actions/enableAutoRenewPolicy.ts",
+      "sha256": "46d5667bc6376b891f13843f031244bbd83782de962d8c8b1e0e6018c5056830"
+    },
+    {
+      "path": "sdk/ontology/actions/provisionDnsZone.ts",
+      "sha256": "2d04e107bba007c4356afd01ae8bb9ed223cd2960332b21c21c6f47dfe77860f"
+    },
+    {
+      "path": "sdk/ontology/actions/submitReservationIntent.ts",
+      "sha256": "18fbdbbd46dc1432128c1053e7ff8702cfc14ecbbdd7e5aa023b6e26e20f2f26"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "d6ac25b049f46afb5544f887c63450012308452d37efcc0e9b5c0c76fda6a8a7"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "ed8e29d43f56ccf5ebeee6bd5510db47953d11a2582456eb7b6ddd0db667e86a"
+    },
+    {
+      "path": "sdk/ontology/objects/AvailabilityRecord.ts",
+      "sha256": "e930f79412923bc59f10f0a28edd2caea3db6aa6237bf366d5ebf39063b0877d"
+    },
+    {
+      "path": "sdk/ontology/objects/NameCandidate.ts",
+      "sha256": "6e1b4471433cafff49f6a9fe0c1ad749103e1fb9b0ed98b07a0de50d58210f05"
+    },
+    {
+      "path": "sdk/ontology/objects/RegistrarQuote.ts",
+      "sha256": "d56c992baa4968394bc8a94cde86c71731bebafea88025de1a672c39cf28db36"
+    },
+    {
+      "path": "sdk/ontology/objects/RegistrationStatus.ts",
+      "sha256": "e79698ac820777aa95d1d0e8692672086e13c166d3ac8fccbd2c6df92ea7ac93"
+    },
+    {
+      "path": "sdk/ontology/objects/ReservationIntent.ts",
+      "sha256": "7b46ecbcb695667cf2bda802f6b124ccabe5cd621472eb109e03c23e78fe7ca9"
+    },
+    {
+      "path": "sdk/ontology/objects/ZoneProvisionPlan.ts",
+      "sha256": "2748e5f672eb14aaa865b7de29917521e373db8f1db9363dc7cae396e36ea49e"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
