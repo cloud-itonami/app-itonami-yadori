@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-yadori")
   (:iri-base "https://itonami.cloud/ns/yadori-dns-acquisition#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :yadori-dns-acquisition/AvailabilityRecord
     (:extends [:kotoba/Resource])
-    (:implements [:yadori-dns-acquisition/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :yadori-dns-acquisition/entityId)
-    (:required [:yadori-dns-acquisition/entityId :yadori-dns-acquisition/fqdn :yadori-dns-acquisition/isAvailable :yadori-dns-acquisition/checkedAt :yadori-dns-acquisition/registrarCode :yadori-dns-acquisition/homographCount])
-    (:invariant "An AvailabilityRecord must be re-checked immediately before any billable registration; if availability or price changed, the registration mu")
-    (:meaning "Governs the lifecycle of an availability check from request through authoritative confirmation."))
+    (:required [:yadori-dns-acquisition/entityId :yadori-dns-acquisition/fqdn :yadori-dns-acquisition/isAvailable :yadori-dns-acquisition/checkedAt :yadori-dns-acquisition/registrarApiVersion])
+    (:invariant "An AvailabilityRecord must carry a validationDigest that matches the digest computed at check time; stale digests invalidate downstream rese")
+    (:meaning "State machine governing the availability check lifecycle from request through authoritative verification to result emission."))
 
   (class :yadori-dns-acquisition/NameCandidate
     (:extends [:kotoba/Resource])
-    (:implements [:yadori-dns-acquisition/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :yadori-dns-acquisition/entityId)
-    (:required [:yadori-dns-acquisition/entityId :yadori-dns-acquisition/suggestedFqdn :yadori-dns-acquisition/generationSource :yadori-dns-acquisition/confidenceScore])
-    (:invariant "A ReservationIntent cannot transition to approved state without satisfying the passkey approval gate; expired intents must be closed.")
-    (:meaning "Manages the reservation intent lifecycle from submission through passkey approval to registration or expiry."))
+    (:required [:yadori-dns-acquisition/entityId :yadori-dns-acquisition/fqdn :yadori-dns-acquisition/tld :yadori-dns-acquisition/isHomograph :yadori-dns-acquisition/isConfusableFqdn])
+    (:invariant "A ReservationIntent cannot transition to VALIDATE_AND_EXECUTE without passkeyApproved being true; billable registration requires a fresh ava")
+    (:meaning "State machine orchestrating the reservation lifecycle from intent submission through passkey approval to registration execution."))
 
   (class :yadori-dns-acquisition/RegistrarQuote
     (:extends [:kotoba/Resource])
-    (:implements [:yadori-dns-acquisition/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :yadori-dns-acquisition/entityId)
-    (:required [:yadori-dns-acquisition/entityId :yadori-dns-acquisition/registrarCode :yadori-dns-acquisition/registrationPrice :yadori-dns-acquisition/renewalPrice :yadori-dns-acquisition/quotedAt :yadori-dns-acquisition/isPremium])
-    (:invariant "Social post state transitions must not produce candidates for domains already reserved or registered.")
-    (:meaning "Coordinates social context signals that feed into name candidate generation."))
+    (:required [:yadori-dns-acquisition/entityId :yadori-dns-acquisition/registrarName :yadori-dns-acquisition/registrationPrice :yadori-dns-acquisition/annualRenewalPrice :yadori-dns-acquisition/isPremium :yadori-dns-acquisition/quotedAt :yadori-dns-acquisition/quoteExpiry])
+    (:invariant "A quote must include both registrationPrice and annualRenewalPrice; premium domains must be flagged isPremium=true and fail closed if the re")
+    (:meaning "Lexicon contract defining the shape and invariants of registrar pricing quotes."))
 
   (class :yadori-dns-acquisition/ReservationIntent
     (:extends [:kotoba/Resource])
-    (:implements [:yadori-dns-acquisition/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :yadori-dns-acquisition/entityId)
-    (:required [:yadori-dns-acquisition/entityId :yadori-dns-acquisition/targetFqdn :yadori-dns-acquisition/state :yadori-dns-acquisition/submittedAt :yadori-dns-acquisition/passkeyApproved])
-    (:invariant "No billable action may proceed without a fresh availability check and a matching registrar quote within the same Murakumo session.")
-    (:meaning "Orchestrates the multi-step domain acquisition workflow across availability, reservation, and provisioning cells."))
+    (:required [:yadori-dns-acquisition/entityId :yadori-dns-acquisition/fqdn :yadori-dns-acquisition/principalDid :yadori-dns-acquisition/passkeyApproved :yadori-dns-acquisition/submittedAt])
+    (:invariant "A ZoneProvisionPlan must have egressPermitted=true per Green-Cross ADR-2608130100 before any DNS record creation is attempted.")
+    (:meaning "Lexicon contract defining the shape and invariants of DNS zone provisioning plans."))
 
   (class :yadori-dns-acquisition/ZoneProvisionPlan
     (:extends [:kotoba/Resource])
-    (:implements [:yadori-dns-acquisition/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :yadori-dns-acquisition/entityId)
-    (:required [:yadori-dns-acquisition/entityId :yadori-dns-acquisition/zoneFqdn :yadori-dns-acquisition/recordCount :yadori-dns-acquisition/provisionedAt :yadori-dns-acquisition/isLive])
-    (:invariant "The adapter must never hold a token; the Cloud Itonami host injects the credentialed transport. Unsupported operations (manual-renew, transf")
-    (:meaning "Provides the agent-facing request surface for DNS operations without owning credentials or performing HTTP directly."))
+    (:required [:yadori-dns-acquisition/entityId :yadori-dns-acquisition/zoneId :yadori-dns-acquisition/recordCount :yadori-dns-acquisition/provisionedAt])
+    (:invariant "Every ReservationIntent must carry a principalDid that resolves to a valid DID document in the identity journal; unresolvable DIDs fail clos")
+    (:meaning "Identity verification gate ensuring that only authenticated member principals with valid DIDs can initiate domain acquisition workflows."))
 
   (class :yadori-dns-acquisition/RegistrationStatus
     (:extends [:kotoba/Resource])
-    (:implements [:yadori-dns-acquisition/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :yadori-dns-acquisition/entityId)
-    (:required [:yadori-dns-acquisition/entityId :yadori-dns-acquisition/registeredFqdn :yadori-dns-acquisition/status :yadori-dns-acquisition/expiresAt :yadori-dns-acquisition/autoRenewEnabled])
+    (:required [:yadori-dns-acquisition/entityId :yadori-dns-acquisition/fqdn :yadori-dns-acquisition/status :yadori-dns-acquisition/autoRenewEnabled :yadori-dns-acquisition/registeredAt :yadori-dns-acquisition/expiresAt])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "Current registration status of an acquired domain with its registrar."))
+    (:meaning "Current lifecycle status of a domain registration, tracking transitions from intent through approval to active registration."))
 
-  (relation :yadori-dns-acquisition/candidateCheckedBy
+  (relation :yadori-dns-acquisition/candidateHasAvailability
     (:from :yadori-dns-acquisition/NameCandidate)
     (:to :yadori-dns-acquisition/AvailabilityRecord)
     (:foreign-key :yadori-dns-acquisition/entityId))
 
-  (relation :yadori-dns-acquisition/intentQuotedBy
-    (:from :yadori-dns-acquisition/ReservationIntent)
+  (relation :yadori-dns-acquisition/candidateQuotedBy
+    (:from :yadori-dns-acquisition/NameCandidate)
     (:to :yadori-dns-acquisition/RegistrarQuote)
     (:foreign-key :yadori-dns-acquisition/entityId))
 
-  (relation :yadori-dns-acquisition/intentResolvedTo
+  (relation :yadori-dns-acquisition/candidateReservedBy
+    (:from :yadori-dns-acquisition/NameCandidate)
+    (:to :yadori-dns-acquisition/ReservationIntent)
+    (:foreign-key :yadori-dns-acquisition/entityId))
+
+  (relation :yadori-dns-acquisition/reservationYieldsStatus
     (:from :yadori-dns-acquisition/ReservationIntent)
     (:to :yadori-dns-acquisition/RegistrationStatus)
     (:foreign-key :yadori-dns-acquisition/entityId))
 
-  (relation :yadori-dns-acquisition/registrationZonedBy
+  (relation :yadori-dns-acquisition/statusTriggersProvision
     (:from :yadori-dns-acquisition/RegistrationStatus)
     (:to :yadori-dns-acquisition/ZoneProvisionPlan)
     (:foreign-key :yadori-dns-acquisition/entityId))
 
-  (relation :yadori-dns-acquisition/availabilityQuotedBy
+  (cross-relation :yadori-dns-acquisition/yadoriDnsAcquisitionToRepositoryAnchor
     (:from :yadori-dns-acquisition/AvailabilityRecord)
-    (:to :yadori-dns-acquisition/RegistrarQuote)
-    (:foreign-key :yadori-dns-acquisition/entityId))
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :yadori-dns-acquisition/repositoryAnchorId))
+
+  (cross-relation :yadori-dns-acquisition/yadoriDnsAcquisitionToCanonicalParent
+    (:from :yadori-dns-acquisition/AvailabilityRecord)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :yadori-dns-acquisition/canonicalTargetId))
 
   (action :yadori-dns-acquisition/check-domain-availability
     (:target :yadori-dns-acquisition/AvailabilityRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Perform an authoritative availability check for a given FQDN and create an AvailabilityRecord."))
+    (:meaning "Perform an authoritative DNS availability check for a domain name candidate and produce an AvailabilityRecord with validation digest."))
 
   (action :yadori-dns-acquisition/submit-reservation-intent
     (:target :yadori-dns-acquisition/ReservationIntent)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create a new reservation intent for a domain name pending passkey approval."))
+    (:meaning "Submit a member-principal reservation intent for a domain candidate, requiring passkey approval before execution."))
 
   (action :yadori-dns-acquisition/approve-reservation-passkey
     (:target :yadori-dns-acquisition/ReservationIntent)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Mark a reservation intent as passkey-approved, enabling the registration workflow."))
+    (:meaning "Approve the passkey gate for a reservation intent, transitioning it from VALIDATE_ONLY to VALIDATE_AND_EXECUTE mode."))
 
   (action :yadori-dns-acquisition/provision-dns-zone
     (:target :yadori-dns-acquisition/ZoneProvisionPlan)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create a DNS zone provision plan and apply records via the Cloudflare adapter."))
+    (:meaning "Create a DNS zone provision plan and execute DNS record creation in the Cloudflare zone after successful registration."))
 
   (action :yadori-dns-acquisition/enable-auto-renew-policy
     (:target :yadori-dns-acquisition/RegistrationStatus)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Activate the auto-renew policy for a registered domain, refusing if the registrar API does not support it."))
+    (:meaning "Enable the auto-renewal policy for a registered domain, ensuring continuous ownership without manual renewal."))
 
 )

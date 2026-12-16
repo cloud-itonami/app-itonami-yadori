@@ -14,8 +14,14 @@ export namespace enableAutoRenewPolicy {
     autoRenewEnabled: {
       displayName: 'AutoRenewEnabled';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -44,8 +50,14 @@ export namespace enableAutoRenewPolicy {
     expiresAt: {
       displayName: 'ExpiresAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
+    };
+    fqdn: {
+      displayName: 'Fqdn';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -53,10 +65,22 @@ export namespace enableAutoRenewPolicy {
       nullable: false;
       type: 'string';
     };
-    registeredFqdn: {
-      displayName: 'RegisteredFqdn';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    registeredAt: {
+      displayName: 'RegisteredAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     status: {
@@ -80,10 +104,12 @@ export namespace enableAutoRenewPolicy {
   };
 
   /**
-   * Activate the auto-renew policy for a registered domain, refusing if the registrar API does not support it.
+   * Enable the auto-renewal policy for a registered domain, ensuring continuous ownership without manual renewal.
    */
   export interface Params {
-    readonly autoRenewEnabled?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly autoRenewEnabled: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -93,11 +119,17 @@ export namespace enableAutoRenewPolicy {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly expiresAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly expiresAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly fqdn: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly registeredFqdn: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly status: ActionParam.PrimitiveType<'string'>;
 
@@ -109,7 +141,7 @@ export namespace enableAutoRenewPolicy {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Activate the auto-renew policy for a registered domain, refusing if the registrar API does not support it.
+     * Enable the auto-renewal policy for a registered domain, ensuring continuous ownership without manual renewal.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: enableAutoRenewPolicy.Params,
@@ -124,20 +156,24 @@ export namespace enableAutoRenewPolicy {
 }
 
 /**
- * Activate the auto-renew policy for a registered domain, refusing if the registrar API does not support it.
+ * Enable the auto-renewal policy for a registered domain, ensuring continuous ownership without manual renewal.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} [autoRenewEnabled]
+ * @param {ActionParam.PrimitiveType<"boolean">} autoRenewEnabled
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} expiresAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [expiresAt]
+ * @param {ActionParam.PrimitiveType<"string">} fqdn
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} registeredFqdn
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} status
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +181,7 @@ export namespace enableAutoRenewPolicy {
 export interface enableAutoRenewPolicy extends ActionDefinition<enableAutoRenewPolicy.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'enableAutoRenewPolicy';
-    description: 'Activate the auto-renew policy for a registered domain, refusing if the registrar API does not support it.';
+    description: 'Enable the auto-renewal policy for a registered domain, ensuring continuous ownership without manual renewal.';
     displayName: 'Enable Auto-Renew Policy';
     modifiedEntities: {
       RegistrationStatus: {

@@ -19,20 +19,24 @@ import type {
 export namespace RegistrationStatus {
   export type PropertyKeys =
     | 'autoRenewEnabled'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'expiresAt'
+    | 'fqdn'
     | 'governanceStatus'
-    | 'registeredFqdn'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'status'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceIntent: $SingleLinkAccessor<ReservationIntent>;
-    readonly zonePlans: ZoneProvisionPlan.ObjectSet;
+    readonly reservationIntent: $SingleLinkAccessor<ReservationIntent>;
+    readonly zoneProvisionPlans: ZoneProvisionPlan.ObjectSet;
   }
 
   export interface Props {
@@ -42,6 +46,12 @@ export namespace RegistrationStatus {
      *   display name: 'AutoRenewEnabled'
      */
     readonly autoRenewEnabled: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,15 +85,33 @@ export namespace RegistrationStatus {
     /**
      *   property status: active
      *
+     *   display name: 'Fqdn'
+     */
+    readonly fqdn: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredFqdn'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly registeredFqdn: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +160,7 @@ export interface RegistrationStatus extends $ObjectTypeDefinition {
     strictProps: RegistrationStatus.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RegistrationStatus';
-    description: 'Current registration status of an acquired domain with its registrar.';
+    description: 'Current lifecycle status of a domain registration, tracking transitions from intent through approval to active registration.';
     displayName: 'Registration Status';
     icon: {
       type: 'blueprint';
@@ -141,14 +169,14 @@ export interface RegistrationStatus extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceIntent: $ObjectMetadata.Link<ReservationIntent, false>;
-      zonePlans: $ObjectMetadata.Link<ZoneProvisionPlan, true>;
+      reservationIntent: $ObjectMetadata.Link<ReservationIntent, false>;
+      zoneProvisionPlans: $ObjectMetadata.Link<ZoneProvisionPlan, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -160,6 +188,12 @@ export interface RegistrationStatus extends $ObjectTypeDefinition {
        *   display name: 'AutoRenewEnabled'
        */
       autoRenewEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,15 +227,33 @@ export interface RegistrationStatus extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'Fqdn'
+       */
+      fqdn: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredFqdn'
+       *   display name: 'OntologyVerificationState'
        */
-      registeredFqdn: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

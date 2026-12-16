@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-yadori under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objAvailabilityRecord = defineObject({
   apiName: "AvailabilityRecord",
   displayName: "Availability Record",
   pluralDisplayName: "Availability Records",
-  description: "Authoritative DNS availability check result for a domain name at a given point in time.",
+  description: "Authoritative DNS availability check result for a domain name candidate, produced by the yadori availability cell.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -93,12 +137,14 @@ export const objAvailabilityRecord = defineObject({
     fqdn: str(),
     isAvailable: bool(),
     checkedAt: ts(),
-    registrarCode: str(),
-    homographCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    registrarApiVersion: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,19 +154,23 @@ export const objNameCandidate = defineObject({
   apiName: "NameCandidate",
   displayName: "Name Candidate",
   pluralDisplayName: "Name Candidates",
-  description: "A suggested domain name derived from member-principal identity or social context.",
+  description: "A proposed domain name under consideration for acquisition, evaluated for availability, homograph risk, and confusable FQDN detection.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    suggestedFqdn: str(),
-    generationSource: str(),
-    confidenceScore: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    fqdn: str(),
+    tld: str(),
+    isHomograph: bool(),
+    isConfusableFqdn: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -130,21 +180,25 @@ export const objRegistrarQuote = defineObject({
   apiName: "RegistrarQuote",
   displayName: "Registrar Quote",
   pluralDisplayName: "Registrar Quotes",
-  description: "Price and terms quote from a registrar for a specific domain registration or renewal.",
+  description: "Price and terms quote returned by a registrar for a specific domain registration, including premium pricing and renewal costs.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    registrarCode: str(),
+    registrarName: str(),
     registrationPrice: dbl(),
-    renewalPrice: dbl(),
-    quotedAt: ts(),
+    annualRenewalPrice: dbl(),
     isPremium: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    quotedAt: ts(),
+    quoteExpiry: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -154,20 +208,23 @@ export const objReservationIntent = defineObject({
   apiName: "ReservationIntent",
   displayName: "Reservation Intent",
   pluralDisplayName: "Reservation Intents",
-  description: "Member-principal intent to reserve a domain name pending passkey approval.",
+  description: "Member-principal intent to acquire a domain name, gated by passkey approval and availability re-verification.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    targetFqdn: str(),
-    state: str(),
-    submittedAt: ts(),
+    fqdn: str(),
+    principalDid: str(),
     passkeyApproved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    submittedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -177,20 +234,22 @@ export const objZoneProvisionPlan = defineObject({
   apiName: "ZoneProvisionPlan",
   displayName: "Zone Provision Plan",
   pluralDisplayName: "Zone Provision Plans",
-  description: "DNS record provisioning plan for a registered domain zone.",
+  description: "Plan for provisioning DNS records in a Cloudflare zone following successful domain registration.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    zoneFqdn: str(),
+    zoneId: str(),
     recordCount: int(),
     provisionedAt: ts(),
-    isLive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -200,145 +259,195 @@ export const objRegistrationStatus = defineObject({
   apiName: "RegistrationStatus",
   displayName: "Registration Status",
   pluralDisplayName: "Registration Statuses",
-  description: "Current registration status of an acquired domain with its registrar.",
+  description: "Current lifecycle status of a domain registration, tracking transitions from intent through approval to active registration.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    registeredFqdn: str(),
+    fqdn: str(),
     status: str(),
-    expiresAt: ts(),
     autoRenewEnabled: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    registeredAt: ts(),
+    expiresAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkCandidateCheckedBy = defineLink({
-  apiName: "candidateCheckedBy",
+export const linkCandidateHasAvailability = defineLink({
+  apiName: "candidateHasAvailability",
   one: {
     object: objNameCandidate,
     metadata: {
-      apiName: "checkedRecords",
-      displayName: "checkedRecords",
-      pluralDisplayName: "checkedRecords",
+      apiName: "availabilityRecords",
+      displayName: "availabilityRecords",
+      pluralDisplayName: "availabilityRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objAvailabilityRecord,
     metadata: {
-      apiName: "sourceCandidate",
-      displayName: "sourceCandidate",
-      pluralDisplayName: "sourceCandidate",
+      apiName: "candidate",
+      displayName: "candidate",
+      pluralDisplayName: "candidate",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkIntentQuotedBy = defineLink({
-  apiName: "intentQuotedBy",
+export const linkCandidateQuotedBy = defineLink({
+  apiName: "candidateQuotedBy",
   one: {
-    object: objReservationIntent,
+    object: objNameCandidate,
     metadata: {
-      apiName: "quoteRecords",
-      displayName: "quoteRecords",
-      pluralDisplayName: "quoteRecords",
+      apiName: "registrarQuotes",
+      displayName: "registrarQuotes",
+      pluralDisplayName: "registrarQuotes",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objRegistrarQuote,
     metadata: {
-      apiName: "sourceIntent",
-      displayName: "sourceIntent",
-      pluralDisplayName: "sourceIntent",
+      apiName: "candidate",
+      displayName: "candidate",
+      pluralDisplayName: "candidate",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkIntentResolvedTo = defineLink({
-  apiName: "intentResolvedTo",
+export const linkCandidateReservedBy = defineLink({
+  apiName: "candidateReservedBy",
+  one: {
+    object: objNameCandidate,
+    metadata: {
+      apiName: "reservationIntents",
+      displayName: "reservationIntents",
+      pluralDisplayName: "reservationIntents",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objReservationIntent,
+    metadata: {
+      apiName: "candidate",
+      displayName: "candidate",
+      pluralDisplayName: "candidate",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkReservationYieldsStatus = defineLink({
+  apiName: "reservationYieldsStatus",
   one: {
     object: objReservationIntent,
     metadata: {
-      apiName: "registrationRecords",
-      displayName: "registrationRecords",
-      pluralDisplayName: "registrationRecords",
+      apiName: "registrationStatuses",
+      displayName: "registrationStatuses",
+      pluralDisplayName: "registrationStatuses",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objRegistrationStatus,
     metadata: {
-      apiName: "sourceIntent",
-      displayName: "sourceIntent",
-      pluralDisplayName: "sourceIntent",
+      apiName: "reservationIntent",
+      displayName: "reservationIntent",
+      pluralDisplayName: "reservationIntent",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRegistrationZonedBy = defineLink({
-  apiName: "registrationZonedBy",
+export const linkStatusTriggersProvision = defineLink({
+  apiName: "statusTriggersProvision",
   one: {
     object: objRegistrationStatus,
     metadata: {
-      apiName: "zonePlans",
-      displayName: "zonePlans",
-      pluralDisplayName: "zonePlans",
+      apiName: "zoneProvisionPlans",
+      displayName: "zoneProvisionPlans",
+      pluralDisplayName: "zoneProvisionPlans",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objZoneProvisionPlan,
     metadata: {
-      apiName: "sourceRegistration",
-      displayName: "sourceRegistration",
-      pluralDisplayName: "sourceRegistration",
+      apiName: "registrationStatus",
+      displayName: "registrationStatus",
+      pluralDisplayName: "registrationStatus",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkAvailabilityQuotedBy = defineLink({
-  apiName: "availabilityQuotedBy",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "yadoriDnsAcquisitionToRepositoryAnchor",
   one: {
-    object: objAvailabilityRecord,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "quoteRecords",
-      displayName: "quoteRecords",
-      pluralDisplayName: "quoteRecords",
+      apiName: "yadoriDnsAcquisitionGovernedRecords",
+      displayName: "yadoriDnsAcquisitionGovernedRecords",
+      pluralDisplayName: "yadoriDnsAcquisitionGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objRegistrarQuote,
+    object: objAvailabilityRecord,
     metadata: {
-      apiName: "sourceAvailability",
-      displayName: "sourceAvailability",
-      pluralDisplayName: "sourceAvailability",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "yadoriDnsAcquisitionToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "yadoriDnsAcquisitionDomainItems",
+      displayName: "yadoriDnsAcquisitionDomainItems",
+      pluralDisplayName: "yadoriDnsAcquisitionDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAvailabilityRecord,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionCheckDomainAvailability = defineCreateObjectAction({
   objectType: objAvailabilityRecord,
   apiName: "check-domain-availability",
   displayName: "Check Domain Availability",
-  description: "Perform an authoritative availability check for a given FQDN and create an AvailabilityRecord.",
+  description: "Perform an authoritative DNS availability check for a domain name candidate and produce an AvailabilityRecord with validation digest.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -357,13 +466,13 @@ export const actionSubmitReservationIntent = defineCreateObjectAction({
   objectType: objReservationIntent,
   apiName: "submit-reservation-intent",
   displayName: "Submit Reservation Intent",
-  description: "Create a new reservation intent for a domain name pending passkey approval.",
+  description: "Submit a member-principal reservation intent for a domain candidate, requiring passkey approval before execution.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    targetFqdn: reqStr(),
-    state: reqStr(),
-    submittedAt: reqTs(),
+    fqdn: reqStr(),
+    principalDid: reqStr(),
+    passkeyApproved: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -376,13 +485,13 @@ export const actionApproveReservationPasskey = defineCreateObjectAction({
   objectType: objReservationIntent,
   apiName: "approve-reservation-passkey",
   displayName: "Approve Reservation Passkey",
-  description: "Mark a reservation intent as passkey-approved, enabling the registration workflow.",
+  description: "Approve the passkey gate for a reservation intent, transitioning it from VALIDATE_ONLY to VALIDATE_AND_EXECUTE mode.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    targetFqdn: reqStr(),
-    state: reqStr(),
-    submittedAt: reqTs(),
+    fqdn: reqStr(),
+    principalDid: reqStr(),
+    passkeyApproved: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -395,11 +504,11 @@ export const actionProvisionDnsZone = defineCreateObjectAction({
   objectType: objZoneProvisionPlan,
   apiName: "provision-dns-zone",
   displayName: "Provision DNS Zone",
-  description: "Create a DNS zone provision plan and apply records via the Cloudflare adapter.",
+  description: "Create a DNS zone provision plan and execute DNS record creation in the Cloudflare zone after successful registration.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    zoneFqdn: reqStr(),
+    zoneId: reqStr(),
     recordCount: reqInt(),
     provisionedAt: reqTs(),
     egressPermitted: reqBool(),
@@ -414,13 +523,13 @@ export const actionEnableAutoRenewPolicy = defineCreateObjectAction({
   objectType: objRegistrationStatus,
   apiName: "enable-auto-renew-policy",
   displayName: "Enable Auto-Renew Policy",
-  description: "Activate the auto-renew policy for a registered domain, refusing if the registrar API does not support it.",
+  description: "Enable the auto-renewal policy for a registered domain, ensuring continuous ownership without manual renewal.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    registeredFqdn: reqStr(),
+    fqdn: reqStr(),
     status: reqStr(),
-    expiresAt: reqTs(),
+    autoRenewEnabled: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

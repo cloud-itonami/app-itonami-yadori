@@ -17,23 +17,31 @@ import type {
 
 export namespace ZoneProvisionPlan {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isLive'
+    | 'ontologyVerificationState'
     | 'provisionedAt'
     | 'recordCount'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'zoneFqdn';
+    | 'zoneId';
 
   export interface Links {
-    readonly sourceRegistration: $SingleLinkAccessor<RegistrationStatus>;
+    readonly registrationStatus: $SingleLinkAccessor<RegistrationStatus>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,9 +75,9 @@ export namespace ZoneProvisionPlan {
     /**
      *   property status: active
      *
-     *   display name: 'IsLive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isLive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,6 +93,12 @@ export namespace ZoneProvisionPlan {
     /**
      *   property status: active
      *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
@@ -97,9 +111,9 @@ export namespace ZoneProvisionPlan {
     /**
      *   property status: active
      *
-     *   display name: 'ZoneFqdn'
+     *   display name: 'ZoneId'
      */
-    readonly zoneFqdn: $PropType['string'] | undefined;
+    readonly zoneId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,7 +144,7 @@ export interface ZoneProvisionPlan extends $ObjectTypeDefinition {
     strictProps: ZoneProvisionPlan.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ZoneProvisionPlan';
-    description: 'DNS record provisioning plan for a registered domain zone.';
+    description: 'Plan for provisioning DNS records in a Cloudflare zone following successful domain registration.';
     displayName: 'Zone Provision Plan';
     icon: {
       type: 'blueprint';
@@ -139,18 +153,24 @@ export interface ZoneProvisionPlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceRegistration: $ObjectMetadata.Link<RegistrationStatus, false>;
+      registrationStatus: $ObjectMetadata.Link<RegistrationStatus, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,9 +204,9 @@ export interface ZoneProvisionPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsLive'
+       *   display name: 'OntologyVerificationState'
        */
-      isLive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,6 +222,12 @@ export interface ZoneProvisionPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -214,9 +240,9 @@ export interface ZoneProvisionPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ZoneFqdn'
+       *   display name: 'ZoneId'
        */
-      zoneFqdn: $PropertyDef<'string', 'nullable', 'single'>;
+      zoneId: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.ZoneProvisionPlan';
     status: 'ACTIVE';

@@ -2,6 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { AvailabilityRecord } from './AvailabilityRecord.js';
+import type { RegistrarQuote } from './RegistrarQuote.js';
+import type { ReservationIntent } from './ReservationIntent.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,28 +19,34 @@ import type {
 
 export namespace NameCandidate {
   export type PropertyKeys =
-    | 'confidenceScore'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'generationSource'
+    | 'fqdn'
     | 'governanceStatus'
-    | 'suggestedFqdn'
+    | 'isConfusableFqdn'
+    | 'isHomograph'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'tld'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly checkedRecords: AvailabilityRecord.ObjectSet;
+    readonly availabilityRecords: AvailabilityRecord.ObjectSet;
+    readonly registrarQuotes: RegistrarQuote.ObjectSet;
+    readonly reservationIntents: ReservationIntent.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConfidenceScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly confidenceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -66,9 +74,9 @@ export namespace NameCandidate {
     /**
      *   property status: active
      *
-     *   display name: 'GenerationSource'
+     *   display name: 'Fqdn'
      */
-    readonly generationSource: $PropType['string'] | undefined;
+    readonly fqdn: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -78,9 +86,33 @@ export namespace NameCandidate {
     /**
      *   property status: active
      *
-     *   display name: 'SuggestedFqdn'
+     *   display name: 'IsConfusableFqdn'
      */
-    readonly suggestedFqdn: $PropType['string'] | undefined;
+    readonly isConfusableFqdn: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsHomograph'
+     */
+    readonly isHomograph: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Tld'
+     */
+    readonly tld: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,7 +155,7 @@ export interface NameCandidate extends $ObjectTypeDefinition {
     strictProps: NameCandidate.StrictProps;
     requiredProps: 'entityId';
     apiName: 'NameCandidate';
-    description: 'A suggested domain name derived from member-principal identity or social context.';
+    description: 'A proposed domain name under consideration for acquisition, evaluated for availability, homograph risk, and confusable FQDN detection.';
     displayName: 'Name Candidate';
     icon: {
       type: 'blueprint';
@@ -132,13 +164,15 @@ export interface NameCandidate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      checkedRecords: $ObjectMetadata.Link<AvailabilityRecord, true>;
+      availabilityRecords: $ObjectMetadata.Link<AvailabilityRecord, true>;
+      registrarQuotes: $ObjectMetadata.Link<RegistrarQuote, true>;
+      reservationIntents: $ObjectMetadata.Link<ReservationIntent, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -147,9 +181,9 @@ export interface NameCandidate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ConfidenceScore'
+       *   display name: 'CanonicalTargetId'
        */
-      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,9 +211,9 @@ export interface NameCandidate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GenerationSource'
+       *   display name: 'Fqdn'
        */
-      generationSource: $PropertyDef<'string', 'nullable', 'single'>;
+      fqdn: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,9 +223,33 @@ export interface NameCandidate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SuggestedFqdn'
+       *   display name: 'IsConfusableFqdn'
        */
-      suggestedFqdn: $PropertyDef<'string', 'nullable', 'single'>;
+      isConfusableFqdn: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsHomograph'
+       */
+      isHomograph: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Tld'
+       */
+      tld: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
