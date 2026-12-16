@@ -2,7 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { NameCandidate } from './NameCandidate.js';
-import type { RegistrarQuote } from './RegistrarQuote.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,6 +19,7 @@ import type {
 
 export namespace AvailabilityRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'checkedAt'
     | 'createdAt'
     | 'egressPermitted'
@@ -25,18 +27,26 @@ export namespace AvailabilityRecord {
     | 'executionMode'
     | 'fqdn'
     | 'governanceStatus'
-    | 'homographCount'
     | 'isAvailable'
-    | 'registrarCode'
+    | 'ontologyVerificationState'
+    | 'registrarApiVersion'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly quoteRecords: RegistrarQuote.ObjectSet;
-    readonly sourceCandidate: $SingleLinkAccessor<NameCandidate>;
+    readonly candidate: $SingleLinkAccessor<NameCandidate>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +92,27 @@ export namespace AvailabilityRecord {
     /**
      *   property status: active
      *
-     *   display name: 'HomographCount'
-     */
-    readonly homographCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'IsAvailable'
      */
     readonly isAvailable: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrarCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly registrarCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistrarApiVersion'
+     */
+    readonly registrarApiVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +155,7 @@ export interface AvailabilityRecord extends $ObjectTypeDefinition {
     strictProps: AvailabilityRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AvailabilityRecord';
-    description: 'Authoritative DNS availability check result for a domain name at a given point in time.';
+    description: 'Authoritative DNS availability check result for a domain name candidate, produced by the yadori availability cell.';
     displayName: 'Availability Record';
     icon: {
       type: 'blueprint';
@@ -148,19 +164,26 @@ export interface AvailabilityRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      quoteRecords: $ObjectMetadata.Link<RegistrarQuote, true>;
-      sourceCandidate: $ObjectMetadata.Link<NameCandidate, false>;
+      candidate: $ObjectMetadata.Link<NameCandidate, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +229,27 @@ export interface AvailabilityRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HomographCount'
-       */
-      homographCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'IsAvailable'
        */
       isAvailable: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrarCode'
+       *   display name: 'OntologyVerificationState'
        */
-      registrarCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistrarApiVersion'
+       */
+      registrarApiVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

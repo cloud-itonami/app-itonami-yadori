@@ -2,7 +2,7 @@
   "actionTypes": {
     "approve-reservation-passkey": {
       "apiName": "approve-reservation-passkey",
-      "description": "Mark a reservation intent as passkey-approved, enabling the registration workflow.",
+      "description": "Approve the passkey gate for a reservation intent, transitioning it from VALIDATE_ONLY to VALIDATE_AND_EXECUTE mode.",
       "displayName": "Approve Reservation Passkey",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -65,6 +74,15 @@
             }
           }
         },
+        "fqdn": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Fqdn",
+          "required": true,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -100,22 +118,40 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "passkeyApproved": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "PasskeyApproved",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "state": {
+        "principalDid": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "State",
+          "displayName": "PrincipalDid",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "submittedAt": {
@@ -124,16 +160,7 @@
           },
           "description": "",
           "displayName": "SubmittedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "targetFqdn": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TargetFqdn",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -160,7 +187,7 @@
     },
     "check-domain-availability": {
       "apiName": "check-domain-availability",
-      "description": "Perform an authoritative availability check for a given FQDN and create an AvailabilityRecord.",
+      "description": "Perform an authoritative DNS availability check for a domain name candidate and produce an AvailabilityRecord with validation digest.",
       "displayName": "Check Domain Availability",
       "operations": [
         {
@@ -169,6 +196,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "checkedAt": {
           "dataType": {
             "type": "timestamp"
@@ -276,15 +312,6 @@
             }
           }
         },
-        "homographCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "HomographCount",
-          "required": false,
-          "typeClasses": []
-        },
         "isAvailable": {
           "dataType": {
             "type": "boolean"
@@ -294,12 +321,30 @@
           "required": true,
           "typeClasses": []
         },
-        "registrarCode": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RegistrarCode",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registrarApiVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RegistrarApiVersion",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -327,7 +372,7 @@
     },
     "enable-auto-renew-policy": {
       "apiName": "enable-auto-renew-policy",
-      "description": "Activate the auto-renew policy for a registered domain, refusing if the registrar API does not support it.",
+      "description": "Enable the auto-renewal policy for a registered domain, ensuring continuous ownership without manual renewal.",
       "displayName": "Enable Auto-Renew Policy",
       "operations": [
         {
@@ -342,6 +387,15 @@
           },
           "description": "",
           "displayName": "AutoRenewEnabled",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -405,6 +459,15 @@
           },
           "description": "",
           "displayName": "ExpiresAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "fqdn": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Fqdn",
           "required": true,
           "typeClasses": []
         },
@@ -443,13 +506,31 @@
             }
           }
         },
-        "registeredFqdn": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RegisteredFqdn",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "status": {
@@ -485,7 +566,7 @@
     },
     "provision-dns-zone": {
       "apiName": "provision-dns-zone",
-      "description": "Create a DNS zone provision plan and apply records via the Cloudflare adapter.",
+      "description": "Create a DNS zone provision plan and execute DNS record creation in the Cloudflare zone after successful registration.",
       "displayName": "Provision DNS Zone",
       "operations": [
         {
@@ -494,6 +575,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -583,12 +673,12 @@
             }
           }
         },
-        "isLive": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsLive",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -610,6 +700,15 @@
           "required": true,
           "typeClasses": []
         },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -628,12 +727,12 @@
           "required": true,
           "typeClasses": []
         },
-        "zoneFqdn": {
+        "zoneId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ZoneFqdn",
+          "displayName": "ZoneId",
           "required": true,
           "typeClasses": []
         }
@@ -643,7 +742,7 @@
     },
     "submit-reservation-intent": {
       "apiName": "submit-reservation-intent",
-      "description": "Create a new reservation intent for a domain name pending passkey approval.",
+      "description": "Submit a member-principal reservation intent for a domain candidate, requiring passkey approval before execution.",
       "displayName": "Submit Reservation Intent",
       "operations": [
         {
@@ -652,6 +751,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -706,6 +814,15 @@
             }
           }
         },
+        "fqdn": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Fqdn",
+          "required": true,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -741,22 +858,40 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "passkeyApproved": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "PasskeyApproved",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "state": {
+        "principalDid": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "State",
+          "displayName": "PrincipalDid",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "submittedAt": {
@@ -765,16 +900,7 @@
           },
           "description": "",
           "displayName": "SubmittedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "targetFqdn": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TargetFqdn",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -802,117 +928,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-yadori under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AvailabilityRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -921,20 +1039,30 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceCandidate",
+          "apiName": "candidate",
           "cardinality": "ONE",
-          "displayName": "sourceCandidate",
+          "displayName": "candidate",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.NameCandidate.candidate-checked-by.AvailabilityRecord",
+          "linkTypeRid": "ri.NameCandidate.candidate-has-availability.AvailabilityRecord",
           "objectTypeApiName": "NameCandidate",
           "status": "ACTIVE"
         },
         {
-          "apiName": "quoteRecords",
-          "cardinality": "MANY",
-          "displayName": "quoteRecords",
-          "linkTypeRid": "ri.AvailabilityRecord.availability-quoted-by.RegistrarQuote",
-          "objectTypeApiName": "RegistrarQuote",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.yadori-dns-acquisition-to-repository-anchor.AvailabilityRecord",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.yadori-dns-acquisition-to-canonical-parent.AvailabilityRecord",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -942,7 +1070,7 @@
         "aliases": [],
         "apiName": "AvailabilityRecord",
         "datasources": [],
-        "description": "Authoritative DNS availability check result for a domain name at a given point in time.",
+        "description": "Authoritative DNS availability check result for a domain name candidate, produced by the yadori availability cell.",
         "displayName": "Availability Record",
         "icon": {
           "color": "#2D72D2",
@@ -952,6 +1080,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AvailabilityRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "checkedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1036,18 +1176,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "homographCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "HomographCount",
-            "rid": "ri.AvailabilityRecord.homographCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "isAvailable": {
             "dataType": {
               "type": "boolean"
@@ -1060,12 +1188,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registrarCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RegistrarCode",
-            "rid": "ri.AvailabilityRecord.registrarCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AvailabilityRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registrarApiVersion": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RegistrarApiVersion",
+            "rid": "ri.AvailabilityRecord.registrarApiVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AvailabilityRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1106,7 +1258,7 @@
     "NameCandidate": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1115,11 +1267,27 @@
       },
       "linkTypes": [
         {
-          "apiName": "checkedRecords",
+          "apiName": "availabilityRecords",
           "cardinality": "MANY",
-          "displayName": "checkedRecords",
-          "linkTypeRid": "ri.NameCandidate.candidate-checked-by.AvailabilityRecord",
+          "displayName": "availabilityRecords",
+          "linkTypeRid": "ri.NameCandidate.candidate-has-availability.AvailabilityRecord",
           "objectTypeApiName": "AvailabilityRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "registrarQuotes",
+          "cardinality": "MANY",
+          "displayName": "registrarQuotes",
+          "linkTypeRid": "ri.NameCandidate.candidate-quoted-by.RegistrarQuote",
+          "objectTypeApiName": "RegistrarQuote",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "reservationIntents",
+          "cardinality": "MANY",
+          "displayName": "reservationIntents",
+          "linkTypeRid": "ri.NameCandidate.candidate-reserved-by.ReservationIntent",
+          "objectTypeApiName": "ReservationIntent",
           "status": "ACTIVE"
         }
       ],
@@ -1127,7 +1295,7 @@
         "aliases": [],
         "apiName": "NameCandidate",
         "datasources": [],
-        "description": "A suggested domain name derived from member-principal identity or social context.",
+        "description": "A proposed domain name under consideration for acquisition, evaluated for availability, homograph risk, and confusable FQDN detection.",
         "displayName": "Name Candidate",
         "icon": {
           "color": "#2D72D2",
@@ -1137,12 +1305,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "confidenceScore": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ConfidenceScore",
-            "rid": "ri.NameCandidate.confidenceScore",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.NameCandidate.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1197,12 +1365,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "generationSource": {
+          "fqdn": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GenerationSource",
-            "rid": "ri.NameCandidate.generationSource",
+            "displayName": "Fqdn",
+            "rid": "ri.NameCandidate.fqdn",
             "status": {
               "type": "active"
             },
@@ -1221,12 +1389,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "suggestedFqdn": {
+          "isConfusableFqdn": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsConfusableFqdn",
+            "rid": "ri.NameCandidate.isConfusableFqdn",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isHomograph": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsHomograph",
+            "rid": "ri.NameCandidate.isHomograph",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SuggestedFqdn",
-            "rid": "ri.NameCandidate.suggestedFqdn",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.NameCandidate.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.NameCandidate.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tld": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Tld",
+            "rid": "ri.NameCandidate.tld",
             "status": {
               "type": "active"
             },
@@ -1267,7 +1483,7 @@
     "RegistrarQuote": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1276,21 +1492,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceIntent",
+          "apiName": "candidate",
           "cardinality": "ONE",
-          "displayName": "sourceIntent",
+          "displayName": "candidate",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ReservationIntent.intent-quoted-by.RegistrarQuote",
-          "objectTypeApiName": "ReservationIntent",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "sourceAvailability",
-          "cardinality": "ONE",
-          "displayName": "sourceAvailability",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AvailabilityRecord.availability-quoted-by.RegistrarQuote",
-          "objectTypeApiName": "AvailabilityRecord",
+          "linkTypeRid": "ri.NameCandidate.candidate-quoted-by.RegistrarQuote",
+          "objectTypeApiName": "NameCandidate",
           "status": "ACTIVE"
         }
       ],
@@ -1298,7 +1505,7 @@
         "aliases": [],
         "apiName": "RegistrarQuote",
         "datasources": [],
-        "description": "Price and terms quote from a registrar for a specific domain registration or renewal.",
+        "description": "Price and terms quote returned by a registrar for a specific domain registration, including premium pricing and renewal costs.",
         "displayName": "Registrar Quote",
         "icon": {
           "color": "#2D72D2",
@@ -1308,6 +1515,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "annualRenewalPrice": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "AnnualRenewalPrice",
+            "rid": "ri.RegistrarQuote.annualRenewalPrice",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RegistrarQuote.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1380,6 +1611,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RegistrarQuote.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "quoteExpiry": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "QuoteExpiry",
+            "rid": "ri.RegistrarQuote.quoteExpiry",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "quotedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1392,12 +1647,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registrarCode": {
+          "registrarName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RegistrarCode",
-            "rid": "ri.RegistrarQuote.registrarCode",
+            "displayName": "RegistrarName",
+            "rid": "ri.RegistrarQuote.registrarName",
             "status": {
               "type": "active"
             },
@@ -1416,12 +1671,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "renewalPrice": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "RenewalPrice",
-            "rid": "ri.RegistrarQuote.renewalPrice",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RegistrarQuote.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1462,7 +1717,7 @@
     "RegistrationStatus": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1471,19 +1726,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceIntent",
+          "apiName": "reservationIntent",
           "cardinality": "ONE",
-          "displayName": "sourceIntent",
+          "displayName": "reservationIntent",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ReservationIntent.intent-resolved-to.RegistrationStatus",
+          "linkTypeRid": "ri.ReservationIntent.reservation-yields-status.RegistrationStatus",
           "objectTypeApiName": "ReservationIntent",
           "status": "ACTIVE"
         },
         {
-          "apiName": "zonePlans",
+          "apiName": "zoneProvisionPlans",
           "cardinality": "MANY",
-          "displayName": "zonePlans",
-          "linkTypeRid": "ri.RegistrationStatus.registration-zoned-by.ZoneProvisionPlan",
+          "displayName": "zoneProvisionPlans",
+          "linkTypeRid": "ri.RegistrationStatus.status-triggers-provision.ZoneProvisionPlan",
           "objectTypeApiName": "ZoneProvisionPlan",
           "status": "ACTIVE"
         }
@@ -1492,7 +1747,7 @@
         "aliases": [],
         "apiName": "RegistrationStatus",
         "datasources": [],
-        "description": "Current registration status of an acquired domain with its registrar.",
+        "description": "Current lifecycle status of a domain registration, tracking transitions from intent through approval to active registration.",
         "displayName": "Registration Status",
         "icon": {
           "color": "#2D72D2",
@@ -1508,6 +1763,18 @@
             },
             "displayName": "AutoRenewEnabled",
             "rid": "ri.RegistrationStatus.autoRenewEnabled",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RegistrationStatus.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1574,6 +1841,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "fqdn": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Fqdn",
+            "rid": "ri.RegistrationStatus.fqdn",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1586,12 +1865,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registeredFqdn": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RegisteredFqdn",
-            "rid": "ri.RegistrationStatus.registeredFqdn",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RegistrationStatus.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.RegistrationStatus.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RegistrationStatus.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1644,7 +1947,7 @@
     "ReservationIntent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1653,18 +1956,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "quoteRecords",
-          "cardinality": "MANY",
-          "displayName": "quoteRecords",
-          "linkTypeRid": "ri.ReservationIntent.intent-quoted-by.RegistrarQuote",
-          "objectTypeApiName": "RegistrarQuote",
+          "apiName": "candidate",
+          "cardinality": "ONE",
+          "displayName": "candidate",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.NameCandidate.candidate-reserved-by.ReservationIntent",
+          "objectTypeApiName": "NameCandidate",
           "status": "ACTIVE"
         },
         {
-          "apiName": "registrationRecords",
+          "apiName": "registrationStatuses",
           "cardinality": "MANY",
-          "displayName": "registrationRecords",
-          "linkTypeRid": "ri.ReservationIntent.intent-resolved-to.RegistrationStatus",
+          "displayName": "registrationStatuses",
+          "linkTypeRid": "ri.ReservationIntent.reservation-yields-status.RegistrationStatus",
           "objectTypeApiName": "RegistrationStatus",
           "status": "ACTIVE"
         }
@@ -1673,7 +1977,7 @@
         "aliases": [],
         "apiName": "ReservationIntent",
         "datasources": [],
-        "description": "Member-principal intent to reserve a domain name pending passkey approval.",
+        "description": "Member-principal intent to acquire a domain name, gated by passkey approval and availability re-verification.",
         "displayName": "Reservation Intent",
         "icon": {
           "color": "#2D72D2",
@@ -1683,6 +1987,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ReservationIntent.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1731,12 +2047,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "fqdn": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Fqdn",
+            "rid": "ri.ReservationIntent.fqdn",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.ReservationIntent.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ReservationIntent.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1755,12 +2095,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "state": {
+          "principalDid": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "State",
-            "rid": "ri.ReservationIntent.state",
+            "displayName": "PrincipalDid",
+            "rid": "ri.ReservationIntent.principalDid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ReservationIntent.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1773,18 +2125,6 @@
             },
             "displayName": "SubmittedAt",
             "rid": "ri.ReservationIntent.submittedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "targetFqdn": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TargetFqdn",
-            "rid": "ri.ReservationIntent.targetFqdn",
             "status": {
               "type": "active"
             },
@@ -1825,7 +2165,7 @@
     "ZoneProvisionPlan": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1834,11 +2174,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceRegistration",
+          "apiName": "registrationStatus",
           "cardinality": "ONE",
-          "displayName": "sourceRegistration",
+          "displayName": "registrationStatus",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RegistrationStatus.registration-zoned-by.ZoneProvisionPlan",
+          "linkTypeRid": "ri.RegistrationStatus.status-triggers-provision.ZoneProvisionPlan",
           "objectTypeApiName": "RegistrationStatus",
           "status": "ACTIVE"
         }
@@ -1847,7 +2187,7 @@
         "aliases": [],
         "apiName": "ZoneProvisionPlan",
         "datasources": [],
-        "description": "DNS record provisioning plan for a registered domain zone.",
+        "description": "Plan for provisioning DNS records in a Cloudflare zone following successful domain registration.",
         "displayName": "Zone Provision Plan",
         "icon": {
           "color": "#2D72D2",
@@ -1857,6 +2197,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ZoneProvisionPlan.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1917,12 +2269,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isLive": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsLive",
-            "rid": "ri.ZoneProvisionPlan.isLive",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ZoneProvisionPlan.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1953,6 +2305,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ZoneProvisionPlan.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1977,12 +2341,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "zoneFqdn": {
+          "zoneId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ZoneFqdn",
-            "rid": "ri.ZoneProvisionPlan.zoneFqdn",
+            "displayName": "ZoneId",
+            "rid": "ri.ZoneProvisionPlan.zoneId",
             "status": {
               "type": "active"
             },
@@ -1995,54 +2359,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "yadoriDnsAcquisitionGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "yadoriDnsAcquisitionGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.yadori-dns-acquisition-to-repository-anchor.AvailabilityRecord",
+          "objectTypeApiName": "AvailabilityRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "yadoriDnsAcquisitionDomainItems",
+          "cardinality": "MANY",
+          "displayName": "yadoriDnsAcquisitionDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.yadori-dns-acquisition-to-canonical-parent.AvailabilityRecord",
+          "objectTypeApiName": "AvailabilityRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiYadori",
-    "description": "Ontology for DNS domain availability checking, registrar quoting, reservation, registration, and DNS record provisioning within the Yadori Tier-B actor system.",
+    "description": "Ontology for Tier-B domain availability checking, member-principal reservation, registrar quoting, and DNS zone provisioning within the Cloud Itonami platform.",
     "displayName": "Yadori DNS Domain Acquisition",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-yadori-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace submitReservationIntent {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,35 +41,47 @@ export namespace submitReservationIntent {
       nullable: false;
       type: 'string';
     };
+    fqdn: {
+      displayName: 'Fqdn';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     passkeyApproved: {
       displayName: 'PasskeyApproved';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    state: {
-      displayName: 'State';
+    principalDid: {
+      displayName: 'PrincipalDid';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     submittedAt: {
       displayName: 'SubmittedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
-    };
-    targetFqdn: {
-      displayName: 'TargetFqdn';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +98,11 @@ export namespace submitReservationIntent {
   };
 
   /**
-   * Create a new reservation intent for a domain name pending passkey approval.
+   * Submit a member-principal reservation intent for a domain candidate, requiring passkey approval before execution.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -91,15 +111,19 @@ export namespace submitReservationIntent {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly fqdn: ActionParam.PrimitiveType<'string'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly passkeyApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly state: ActionParam.PrimitiveType<'string'>;
+    readonly passkeyApproved: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly submittedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly principalDid: ActionParam.PrimitiveType<'string'>;
 
-    readonly targetFqdn: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly submittedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace submitReservationIntent {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a new reservation intent for a domain name pending passkey approval.
+     * Submit a member-principal reservation intent for a domain candidate, requiring passkey approval before execution.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: submitReservationIntent.Params,
@@ -124,28 +148,31 @@ export namespace submitReservationIntent {
 }
 
 /**
- * Create a new reservation intent for a domain name pending passkey approval.
+ * Submit a member-principal reservation intent for a domain candidate, requiring passkey approval before execution.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} fqdn
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [passkeyApproved]
- * @param {ActionParam.PrimitiveType<"string">} state
- * @param {ActionParam.PrimitiveType<"timestamp">} submittedAt
- * @param {ActionParam.PrimitiveType<"string">} targetFqdn
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"boolean">} passkeyApproved
+ * @param {ActionParam.PrimitiveType<"string">} principalDid
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [submittedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface submitReservationIntent extends ActionDefinition<submitReservationIntent.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'submitReservationIntent';
-    description: 'Create a new reservation intent for a domain name pending passkey approval.';
+    description: 'Submit a member-principal reservation intent for a domain candidate, requiring passkey approval before execution.';
     displayName: 'Submit Reservation Intent';
     modifiedEntities: {
       ReservationIntent: {

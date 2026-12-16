@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ReservationIntent } from './ReservationIntent.js';
-import type { AvailabilityRecord } from './AvailabilityRecord.js';
+import type { NameCandidate } from './NameCandidate.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +17,40 @@ import type {
 
 export namespace RegistrarQuote {
   export type PropertyKeys =
+    | 'annualRenewalPrice'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isPremium'
+    | 'ontologyVerificationState'
     | 'quotedAt'
-    | 'registrarCode'
+    | 'quoteExpiry'
+    | 'registrarName'
     | 'registrationPrice'
-    | 'renewalPrice'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceAvailability: $SingleLinkAccessor<AvailabilityRecord>;
-    readonly sourceIntent: $SingleLinkAccessor<ReservationIntent>;
+    readonly candidate: $SingleLinkAccessor<NameCandidate>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AnnualRenewalPrice'
+     */
+    readonly annualRenewalPrice: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,15 +90,27 @@ export namespace RegistrarQuote {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'QuotedAt'
      */
     readonly quotedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrarCode'
+     *   display name: 'QuoteExpiry'
      */
-    readonly registrarCode: $PropType['string'] | undefined;
+    readonly quoteExpiry: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistrarName'
+     */
+    readonly registrarName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,9 +120,9 @@ export namespace RegistrarQuote {
     /**
      *   property status: active
      *
-     *   display name: 'RenewalPrice'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly renewalPrice: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +165,7 @@ export interface RegistrarQuote extends $ObjectTypeDefinition {
     strictProps: RegistrarQuote.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RegistrarQuote';
-    description: 'Price and terms quote from a registrar for a specific domain registration or renewal.';
+    description: 'Price and terms quote returned by a registrar for a specific domain registration, including premium pricing and renewal costs.';
     displayName: 'Registrar Quote';
     icon: {
       type: 'blueprint';
@@ -148,19 +174,30 @@ export interface RegistrarQuote extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceAvailability: $ObjectMetadata.Link<AvailabilityRecord, false>;
-      sourceIntent: $ObjectMetadata.Link<ReservationIntent, false>;
+      candidate: $ObjectMetadata.Link<NameCandidate, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AnnualRenewalPrice'
+       */
+      annualRenewalPrice: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,15 +237,27 @@ export interface RegistrarQuote extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'QuotedAt'
        */
       quotedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrarCode'
+       *   display name: 'QuoteExpiry'
        */
-      registrarCode: $PropertyDef<'string', 'nullable', 'single'>;
+      quoteExpiry: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistrarName'
+       */
+      registrarName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,9 +267,9 @@ export interface RegistrarQuote extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RenewalPrice'
+       *   display name: 'RepositoryAnchorId'
        */
-      renewalPrice: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
